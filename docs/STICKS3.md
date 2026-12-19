@@ -56,7 +56,7 @@ The command asks for user and password interactively. The local connection expir
 
 ## Catalog
 
-`src/catalog.json` lists six files. None is part of this repository; fetch them with `node scripts/fetch-firmware.cjs`.
+`src/catalog.json` lists six example files. None is part of this repository; download them from the upstream pages ([docs/APPS.md](APPS.md)) or with `node scripts/fetch-firmware.cjs`.
 
 | ID | Version | Purpose |
 | --- | --- | --- |

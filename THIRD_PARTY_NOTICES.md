@@ -15,7 +15,7 @@ The node application source is in `nodes/source/`. The images were built against
 
 Other libraries bundled with the Arduino-ESP32 core (for example mbedTLS) are used under their own upstream licenses; see the upstream sources.
 
-## Not distributed here: downloaded by the user
+## Not distributed here: downloaded by the user (see docs/APPS.md)
 
 `scripts/fetch-firmware.cjs` downloads the following files from their upstream release pages into `./firmware/` (ignored by git). They are **not** part of this repository and are not redistributed by it. Each is subject to its own license; check the upstream project before using or sharing it. The hub's catalog is `src/catalog.json`.
 

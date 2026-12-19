@@ -24,7 +24,7 @@ Repository: https://github.com/SYNTHTECHLABS/synth-m5-hub · License: Apache-2.0
 ```bash
 git clone https://github.com/SYNTHTECHLABS/synth-m5-hub.git
 cd synth-m5-hub
-node scripts/fetch-firmware.cjs     # only needed for the StickS3 (see "Third-party firmware")
+node scripts/fetch-firmware.cjs     # only needed for the StickS3 (see "Third-party apps")
 bin/m5hub passwd                    # set the UI password (minimum 10 characters)
 bin/m5hub open                      # start the hub and open the browser
 ```
@@ -111,16 +111,16 @@ See [docs/STICKS3.md](docs/STICKS3.md). Short version: with M5Launcher 3.1.0 alr
 
 The hub also has an *Own firmware* page (`/custom`) for installing a pure app image of your own over Wi-Fi to the stick or a node. See [docs/STICKS3.md](docs/STICKS3.md) and [SECURITY.md](SECURITY.md).
 
-## Third-party firmware
+## Third-party apps (examples, not included)
 
-No third-party binary is shipped in this repository. The StickS3 catalog (`src/catalog.json`) lists M5Launcher and five apps with their upstream release pages and SHA-256 values. Fetch them yourself:
+The StickS3 page offers M5Launcher and five community apps as **examples**. No third-party binary is part of this repository: you download each file yourself from its author's release page. The links, credits and step-by-step instructions are in **[docs/APPS.md](docs/APPS.md)**. A helper script does the download on your machine and checks the SHA-256 against `src/catalog.json`:
 
 ```bash
 node scripts/fetch-firmware.cjs          # all entries
 node scripts/fetch-firmware.cjs fud      # selected IDs
 ```
 
-The script downloads the listed upstream release assets into `./firmware/` and verifies the SHA-256 of each; a file with a wrong hash is discarded. Licenses and sources: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). A matching checksum is not a security review of third-party firmware.
+Licenses belong to the respective authors: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). A matching checksum shows that you got the file this catalog was made for; it does not vouch for the software. Any other app image can be installed through the **Own firmware** page.
 
 The two node images in `nodes/` (`C.image`, `D.image`) are built from the source in `nodes/source/` and are part of this repository.
 
