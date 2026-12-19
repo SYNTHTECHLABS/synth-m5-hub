@@ -1,5 +1,7 @@
 # synth-m5-hub
 
+**Project page:** [synthtechlabs.github.io/projects/m5-hub](https://synthtechlabs.github.io/projects/m5-hub/) · **All SYNTH.UNIVERSE tools:** [synthtechlabs.github.io](https://synthtechlabs.github.io/)
+
 Local hub for an M5Stack **StickS3** (running M5Launcher) and two kinds of **ATOM** nodes: the **AtomS3R-CAM** (camera) and the **AtomS3R with display**. It runs on an Android phone under Termux and is operated from the phone's browser.
 
 - Web UI on `127.0.0.1:37855` (loopback only), protected by a password.
