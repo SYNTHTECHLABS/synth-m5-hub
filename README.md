@@ -1,3 +1,5 @@
+<p align="left"><a href="https://synthtechlabs.github.io/"><img src="docs/logo.png" width="84" alt="SYNTH Tech Labs"></a></p>
+
 # synth-m5-hub
 
 **Project page:** [synthtechlabs.github.io/projects/m5-hub](https://synthtechlabs.github.io/projects/m5-hub/) · **All SYNTH.UNIVERSE tools:** [synthtechlabs.github.io](https://synthtechlabs.github.io/)
