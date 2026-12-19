@@ -2,7 +2,7 @@
 
 # synth-m5-hub
 
-**Project page:** [synthtechlabs.github.io/projects/m5-hub](https://synthtechlabs.github.io/projects/m5-hub/) · **All SYNTH.UNIVERSE tools:** [synthtechlabs.github.io](https://synthtechlabs.github.io/)
+**Project page:** [synthtechlabs.github.io/projects/m5-hub](https://synthtechlabs.github.io/projects/m5-hub/) · **All SYNTH.UNIVERSE tools:** [synthtechlabs.github.io](https://synthtechlabs.github.io/) · **Help:** [support](https://synthtechlabs.github.io/support/)
 
 Local hub for an M5Stack **StickS3** (running M5Launcher) and two kinds of **ATOM** nodes: the **AtomS3R-CAM** (camera) and the **AtomS3R with display**. It runs on an Android phone under Termux and is operated from the phone's browser.
 
@@ -162,3 +162,16 @@ Not verified on hardware: node behaviour on real ATOM devices (sensor, power, ho
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<!-- credits -->
+## Credits
+
+SYNTH.M5 HUB builds on the work of these projects. Thank you!
+
+- [Termux](https://termux.dev/) — Termux contributors
+- [Node.js](https://nodejs.org/) — OpenJS Foundation
+- [Arduino-ESP32, ESP-IDF and esp32-camera](https://github.com/espressif/arduino-esp32) — Espressif Systems
+- [M5GFX](https://github.com/m5stack/M5GFX) — M5Stack
+
+All credits: [synthtechlabs.github.io/credits/](https://synthtechlabs.github.io/credits/). Names and logos belong to their owners; this project is independent and not affiliated with them.
+<!-- /credits -->
