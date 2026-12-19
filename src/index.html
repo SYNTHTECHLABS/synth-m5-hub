@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><title>SYNTH · M5 Hub</title>
+<meta name="theme-color" content="#0e1214">
+<style>
+*{box-sizing:border-box}html{background:#0d1113;color:#f1f6f7;font:15px/1.49 system-ui,sans-serif;color-scheme:dark;--a:#79edc6;--b:#a7bac3;--line:#304047;--orange:#ffab69;--card:#161e22}
+body{margin:0}main{max-width:1076px;margin:auto;padding:26px 26px 50px}header,.row,.cluster,.banner,.cell,.metrics,.inline{display:flex;align-items:center;gap:12px}.row,header,.banner{justify-content:space-between}header{padding-bottom:21px;border-bottom:1px solid var(--line);margin-bottom:26px}.brand{font-weight:850;font-size:21px;letter-spacing:1.6px}.brand span{color:var(--a)}.brand small{font-size:15px;color:var(--b);font-weight:500;letter-spacing:0;margin-left:12px}button,a.btn{border:1px solid #3c4b50;background:#233036;border-radius:12px;color:#eff8f8;padding:12px 16px;font:inherit;font-weight:650;font-size:14px;text-decoration:none;cursor:pointer;line-height:1.3;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;transition:background .16s}
+button:hover,a.btn:hover{background:#30434a}button:disabled{opacity:.5;cursor:default}button.primary,a.primary{background:var(--a);border-color:transparent;color:#0b2922}button.primary:hover,a.primary:hover{background:#aff6d6}button.flat{background:transparent;color:var(--b);border-color:transparent;padding:9px}button.danger{color:#ffb5a3}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.25;letter-spacing:-.7px}h2{font-size:20px;letter-spacing:-.35px}h3{font-size:16px;line-height:1.35}p,.muted,label,small{color:var(--b)}p{font-size:14px;max-width:70ch}b,strong{color:#eaf1f2}code,.mono,.mini,footer{font-family:ui-monospace,Menlo,monospace;font-size:12px;overflow-wrap:anywhere}code{color:var(--a)}.mini,footer{font-size:11px;font-weight:650;letter-spacing:1.25px;text-transform:uppercase;color:var(--b)}.mini.active,.green{color:var(--a)}.amber{color:var(--orange)}.dot{display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px}#conn{font-size:12px}.grid{display:grid;grid-template-columns:310px minmax(0,1fr);align-items:start;gap:22px}.grid>*{min-width:0}.box,.inset,dialog{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:21px}.inset{background:#10171a;padding:16px;border-radius:14px}.stack{display:grid;gap:16px;min-width:0}.stack>*{min-width:0}.tight{gap:9px}.cluster{flex-wrap:wrap;gap:9px}button.cell{position:relative;text-align:left;background:#141b1f;border-color:#27353b;width:100%;padding:14px;justify-content:flex-start;gap:12px;border-radius:15px;overflow:hidden}.cell.chosen{border-color:#5ad7af;background:#162b28}.cell:hover{background:#202b31}.cell span{display:block;min-width:0}.cell strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cell small{display:block;margin-top:6px;font-weight:450;font-size:12px}.cell svg{width:53px;height:56px;flex-shrink:0}.cell .dot{width:6px;height:6px}
+.banner{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 50%,#214039 0%,transparent 55%),#172126;padding:23px;border:1px solid #35474a;border-radius:19px}.banner>div{min-width:0;z-index:1}.banner h1,.banner h2{overflow-wrap:anywhere}.banner svg{width:126px;height:125px;flex-shrink:0}.banner:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#70998f40 1px,transparent 1px);background-size:14px 14px;mask-image:linear-gradient(90deg,transparent 25%,#000)}
+.metrics{display:grid;grid-template-columns:1.22fr 1fr 1fr;gap:8px}.metrics div{background:#0f1518;border-radius:11px;padding:12px;min-width:0}.metrics b{display:block;margin-top:5px;font:600 14px ui-monospace,monospace;overflow-wrap:anywhere}.metrics small{font-size:12px}
+#view{position:relative;aspect-ratio:4/3;background:#080e10;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;place-items:center}#view #frame{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}#view .pill{position:absolute;top:13px;left:13px;background:#0a131dd9;padding:5px 10px;border-radius:18px}#empty{text-align:center;padding:18px}#empty svg{width:65px;height:70px;margin:auto}
+input,select{min-width:0;width:100%;padding:12px;background:#101719;border:1px solid #42565d;border-radius:10px;font:inherit;font-size:16px;color:#f0f7f7;margin-top:6px}label{display:block;font-size:13px}input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:var(--a)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fields>*{min-width:0}.inline{font-size:14px;gap:9px}.block{display:flex;align-items:flex-start;gap:14px}.block i{font:600 13px ui-monospace,monospace;color:var(--a);background:#1c3731;min-width:29px;height:29px;display:grid;place-items:center;border-radius:9px}.block>div{min-width:0;flex:1}.block p{margin:5px 0 11px}.block h3{margin-top:3px}.block+.block{border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;font-weight:630;font-size:15px}details[open]>summary{margin-bottom:15px}.alert{background:#35281e;border:1px solid #6e5038;border-radius:13px;padding:13px;font-size:13px;color:#ffd2a9;white-space:pre-wrap;overflow-wrap:anywhere}.alert.ok{color:#a5f2d9;background:#152c28;border-color:#2e584d}#notice{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;max-height:40vh;overflow:auto;z-index:6;box-shadow:0 6px 26px #0005;width:min(535px,92vw);cursor:pointer}#notice:after{content:" ×";float:right;padding-left:9px}#factoryImage{width:100%;aspect-ratio:4/3;object-fit:contain;background:#0a0c0e;border-radius:12px}#deviceTitle,#add{white-space:nowrap}dialog{overflow-wrap:anywhere;color:inherit;width:min(460px,94%);max-height:92dvh;overflow:auto}dialog::backdrop{background:#030808bc;backdrop-filter:blur(4px)}footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);line-height:1.9;font-weight:400}hr{border:none;border-top:1px solid var(--line);margin:0}#guide{margin:0 0 20px}button.wide,a.wide{width:100%}#catalog{gap:10px}.split{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}#result{overflow-wrap:anywhere} .hide,[hidden]{display:none!important}
+@media(max-width:840px){main{padding:18px 15px 32px}.grid{grid-template-columns:244px minmax(0,1fr);gap:14px}.box,.banner{padding:16px}.banner svg{width:86px;height:96px}.metrics div{padding:10px}.metrics b{font-size:12px}h1{font-size:24px}button.cell{padding:11px;gap:9px}.cell svg{width:44px;height:48px}}
+@media(min-width:691px) and (max-width:840px){#deviceTitle{font-size:15px}#add{font-size:13px;padding:5px 0}}@media(max-width:690px){main{padding:16px 13px 34px}header{margin-bottom:15px;padding-bottom:13px}.grid{grid-template-columns:1fr;gap:16px}.brand{font-size:18px}.brand small{font-size:13px;margin-left:8px}#conn{font-size:11px}aside.stack{gap:10px}#catalog{display:flex;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin;scroll-snap-type:x proximity}#catalog .cell{min-width:156px;max-width:200px;width:auto;flex-shrink:0;scroll-snap-align:start;padding:9px}.cell svg{width:35px;height:42px}.cell strong{font-size:14px}.cell small{font-size:11px}.banner svg{width:72px;height:82px}.banner{padding:14px}.banner h1{font-size:22px}#deviceTitle{font-size:16px}.grid,.stack{gap:12px}button,a.btn{padding:11px 12px}.fields{gap:9px}.box{padding:15px}#guide{margin-bottom:14px}.metrics b{font-size:11px}.metrics div{padding:9px}.block{gap:10px}.block i{min-width:24px;height:25px}#controls{flex-wrap:wrap}.tiny{display:none}}
+</style>
+<main>
+<header><div class="brand">SYNTH<span>.</span><small>M5 Hub</small></div><div class="cluster"><span id="conn" class="muted">Local</span><button class="flat" id="help">Help</button></div></header>
+<div id="notice" role="status" title="Close" hidden class="alert"></div>
+<section id="guide" hidden class="box stack">
+<h2>Your Fold as the hub</h2>
+<p>Open the hotspot settings under <b>Settings → Connections → Mobile Hotspot and Tethering → Mobile Hotspot</b>. Choose 2.4 GHz and WPA2-Personal with your own password. Do not hide the network name. For long-running tests, check the timeout and power saving settings.</p>
+<p><b>StickS3</b> · In the Launcher, turn on “Auto connect to known Wifi” under CFG. Start WUI → my Network and select the Fold. Read the IP, user and WUI password from the stick. WUI must stay open for management.</p>
+<p><b>ATOM</b> · Only for initial setup, turn off the hotspot on the Fold. Connect to the device's private SYNTH Wi-Fi and keep the connection when Android says “No internet”. Send the Fold hotspot details from this tab. Then turn the hotspot back on. The ATOMs report directly to the Fold.</p>
+<p>If no connection is made within a minute, the setup network is offered again for ten minutes. If the Fold switches to it automatically, forget the network in Android after setup. If there are problems, briefly pause mobile data and VPN. During an update, keep Termux active and use a stable power supply.</p>
+<p>The browser UI runs on 127.0.0.1:37855. Port 37856 receives the encrypted ATOM connections. More under <code>m5hub guide</code>.</p>
+</section>
+<div class="grid">
+<aside class="stack"><div class="row"><h2 id="deviceTitle">My devices</h2><button class="flat green" id="add">＋ Add</button></div><div id="catalog" class="stack"></div><p class="tiny" id="count"></p></aside>
+<div id="content" class="stack">
+<section id="hero" class="banner"></section>
+<section id="factory" class="inset stack tight">
+<h3>Test the camera before flashing</h3>
+<p>If the factory firmware offers the Wi-Fi network <b>AtomS3R-CAM-WiFi</b>, connect your Fold to it. The test runs unencrypted on the camera Wi-Fi. Use a non-sensitive subject.</p>
+<img id="factoryImage" alt="Factory firmware preview" referrerpolicy="no-referrer" hidden>
+<div class="cluster"><button id="factoryBtn">Start preview</button><a class="btn" target="_blank" rel="noopener noreferrer" href="http://192.168.4.1/">M5 page ↗</a></div>
+<p class="amber" id="factoryError" hidden>No image. Check the camera Wi-Fi or open the M5 page.</p></section>
+<section id="start" class="box stack">
+<h2>Connect your first camera</h2>
+<p>The camera sends its live image directly to your Fold. You choose resolution, frame rate and orientation. Nothing is recorded.</p>
+<div class="block"><i>1</i><div><h3>Create your own USB file</h3><p>Check the C126-CAM marking and back up the factory firmware. The Hub creates a file with its own device key.</p></div></div>
+<div class="block"><i>2</i><div><h3>Set up the hotspot once</h3><p>You send the Wi-Fi password directly from the Fold. After that, the camera connects automatically.</p></div></div>
+<button class="primary" id="first">Set up camera</button>
+</section>
+<section class="box stack" id="stick" hidden>
+<h2>Manage the Launcher</h2>
+<p>On the stick, open <b>WUI → my Network</b> and select your Fold's hotspot. Under CFG you can enable connecting to known Wi-Fi networks.</p>
+<a class="btn primary" href="/stick">Connect the stick and manage apps →</a>
+<p>The Launcher is already installed. No new USB flash is needed for this step.</p>
+</section>
+<section id="stats" class="metrics" hidden><div><small>Device IP</small><b id="ip">–</b></div><div><small>Signal</small><b id="rssi">–</b></div><div><small>Uptime</small><b id="up">–</b></div></section>
+<section class="stack" id="viewer" hidden>
+<div id="view"><div id="empty" class="muted"><div id="camicon"></div><div id="noimg">Waiting for camera</div></div><img id="frame" hidden alt="Current camera image from the ATOM"><div class="pill mini" id="livebadge">Ready</div></div>
+<div class="row" id="controls"><div class="cluster"><button id="play" class="primary">Start live</button><button id="big">Fullscreen</button></div><label class="inline"><input id="auto" type="checkbox">Auto-Live</label></div>
+<details class="box"><summary>Camera settings</summary><form id="prefs" class="stack">
+<div class="fields">
+<label>Resolution<select id="width"><option value="320">320 × 240</option><option value="640">640 × 480</option></select></label>
+<label>Target rate<select id="fps"><option value="2">2 frames/s</option><option value="4">4 frames/s</option><option value="6">6 frames/s</option><option value="8">8 frames/s</option></select></label>
+<label>JPEG quality<select id="quality"><option>45</option><option>55</option><option>65</option><option>75</option><option>85</option></select></label>
+<label>Rotation<select id="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+</div><label class="inline"><input type="checkbox" id="mirror">Mirror horizontally</label>
+<p>To start, we recommend 320 × 240, 6 frames/s and quality 65. The actual frame rate depends on the sensor, software and Wi-Fi.</p>
+<button>Apply settings</button></form></details>
+</section>
+<section id="display" class="box stack" hidden><h2>Status display</h2><p>The ATOM shows its Wi-Fi state, its IP address and the connection to the Fold.</p></section>
+<details id="setup" class="box" hidden><summary id="setupTitle">Set up ATOM</summary><div class="stack">
+<div class="block"><i>1</i><div class="stack tight"><h3>Flash once over USB</h3>
+<p id="warning"></p>
+<details><summary>Back up and check the original</summary>
+<p id="readtip"></p><p>Save both parts of the same device as BIN files. Part A from <code>0x0</code>, part B from <code>0x400000</code>, each <code>0x400000</code> bytes. Place them in Download. The check covers size, tables and firmware. It cannot confirm the model or the correctness of all user data.</p>
+<button id="backup">Check ATOM backup</button><div class="mono green" id="backupresult"></div></details><button id="usb">Create USB file</button><div class="inset stack tight" id="result" hidden></div>
+<p>Connect a USB-C data cable. Hold Reset until the green LED lights up, then release. In ESP32_Flasher, write only the generated BIN at offset <code>0x0</code> to the matching ATOM. Then restart.</p></div></div>
+<div class="block"><i>2</i><div class="stack tight"><h3>Switch to the ATOM Wi-Fi</h3><p>Briefly turn off the Fold hotspot. Connect the Fold to the ATOM's setup network. Stay connected even without internet. Keep the Hub running in Termux.</p>
+<button id="pair">Show network name and password</button><div class="inset stack tight" id="pairinfo" hidden><div class="mono" id="ap"></div><code id="apkey"></code><button id="copy">Copy password</button></div></div></div>
+<div class="block"><i>3</i><div class="stack tight"><h3>Save the Fold hotspot</h3><p id="pairState">Waiting for encrypted connection …</p>
+<form class="stack tight" id="netform" autocomplete="off">
+<label>Exact hotspot name of the Fold<input id="ssid" required autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="32"></label>
+<label>Hotspot password<input type="password" id="pass" autocomplete="new-password" minlength="8" maxlength="63" required></label>
+<button id="send" class="primary" disabled>Save on the ATOM</button></form>
+<p>After “Wi-Fi saved”, leave the setup network and turn on the 2.4 GHz hotspot on the Fold. The device reports in by itself.</p>
+</div></div></div></details>
+<section id="manage" class="box stack" hidden>
+<div class="row"><h3>Manage device</h3><span class="mini" id="fw"></span></div>
+<div id="metadata" class="mono muted"></div>
+<div class="cluster"><button id="rename">Rename</button><button id="upgrade">Firmware over Wi-Fi</button><button class="flat danger" id="remove">Remove</button></div></section>
+</div></div>
+<footer>SYNTH M5 HUB 2.0 · TERMUX ON THE FOLD <span class="tiny"> · LOCAL MANAGEMENT</span></footer>
+</main>
+<dialog id="modal"><form id="dialogForm" class="stack"><div class="row"><h2 id="title"></h2><button type="button" class="flat" id="close" aria-label="Close">✕</button></div>
+<label id="which">Model<select id="kind"><option value="C">AtomS3R-CAM · C126-CAM</option><option value="D">AtomS3R Display · C126</option></select></label>
+<p id="detail"></p><label><span id="what"></span><input id="value" autocomplete="off" required maxlength="36" autocapitalize="off" spellcheck="false"></label><button id="accept" class="primary">Confirm</button><p class="amber" id="error"></p></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),show=(id,b)=>$(id).hidden=!b;
+const key=location.hash.slice(1)||sessionStorage.getItem('stick.key')||'';
+if(key){sessionStorage.setItem('stick.key',key);history.replaceState(null,'','/')}
+let fleet,selected=localStorage.getItem('m5.current')||'intro',cur,lastList='',lastId='',busy=false,refreshing=false,op,play=false,streaming=false,url='',seq=0,displayed=0,lastRead=0,rate=0,rateAt=0,shot=0,notetimer,iteration=0;
+function notice(t,good=false){clearTimeout(notetimer);$('notice').textContent=t;$('notice').className=good?'alert ok':'alert';show('notice',true);notetimer=setTimeout(()=>show('notice',false),good?8200:15000)}
+async function api(a,d={}){
+ const r=await fetch('/api/'+a,{method:'POST',headers:{'Content-Type':'application/json','X-Hub-Key':key},body:JSON.stringify(d),cache:'no-store',redirect:'error'});
+ if(a==='frame'&&r.ok){if(r.status===204)return null;return {blob:await r.blob(),seq:+r.headers.get('x-sequence')}}
+ const j=await r.json();if(!r.ok)throw Error(j.error||'Command failed');return j
+}
+function art(type){
+ const body=type==='K'?'<rect x="30" y="5" width="57" height="106" rx="11" fill="#b15b27"/><rect x="26" y="4" width="57" height="104" rx="11" fill="#ff8e39"/><rect x="30" y="8" width="49" height="68" rx="7" fill="#0c1215"/><rect x="35" y="14" width="39" height="51" rx="4" fill="#1e3430"/><path d="M37 39h7l4-13 6 22 5-15 3 6h8" stroke="#7cf2c8" stroke-width="2.1" fill="none"/><circle cx="54" cy="90" r="10" fill="#df681b"/>':
+ '<rect x="10" y="13" width="98" height="94" rx="18" fill="#52616a"/><rect x="7" y="8" width="98" height="93" rx="18" fill="#dfebef"/><rect x="12" y="13" width="88" height="83" rx="14" fill="#1d262b"/><circle cx="22" cy="23" r="2" fill="#a2afb4"/><circle cx="90" cy="86" r="2" fill="#a2afb4"/>'+
+ (type==='D'?'<rect x="21" y="21" width="70" height="66" rx="6" fill="#0c191d"/><path d="M30 56h10l4-12 9 23 8-31 6 20h15" stroke="#88efce" stroke-width="3" fill="none"/>':'<circle cx="56" cy="54" r="31" fill="#101315" stroke="#505e64" stroke-width="3"/><circle cx="56" cy="54" r="24" fill="#142229" stroke="#30393f" stroke-width="3"/><circle cx="56" cy="54" r="17" fill="#284443"/><circle cx="56" cy="54" r="11" fill="#070e12"/><circle cx="49" cy="47" r="5" fill="#9be5d995"/><circle cx="63" cy="62" r="2" fill="#578fbd"/><circle cx="90" cy="24" r="3" fill="#fc984f"/>');
+ return '<svg viewBox="0 0 114 114" aria-hidden="true">'+body+'</svg>';
+}
+function el(tag,txt='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=txt;return e}
+function clearImage(){
+ if(url)URL.revokeObjectURL(url);url='';$('frame').removeAttribute('src');show('frame',false);show('empty',true);seq=0;lastRead=0;iteration++;rate=0;rateAt=0;shot=0;
+}
+let factoryTimer;
+function stopFactory(){
+ clearTimeout(factoryTimer);$('factoryImage').removeAttribute('src');show('factoryImage',false);$('factoryBtn').textContent='Start preview';
+}
+$('factoryBtn').onclick=()=>{
+ if(!$('factoryImage').hidden)return stopFactory();
+ show('factoryError',false);show('factoryImage',true);$('factoryBtn').textContent='Stop preview';
+ const img=$('factoryImage');
+ img.onerror=()=>{if(!img.hasAttribute('src'))return;stopFactory();show('factoryError',true)};
+ img.src='http://192.168.4.1/api/v1/stream';
+ factoryTimer=setTimeout(()=>{if(!img.naturalWidth){stopFactory();show('factoryError',true)}},9000);
+};
+$('notice').onclick=()=>show('notice',false);
+$('first').addEventListener('click',stopFactory);
+$('backup').onclick=async()=>{const {kind,id}=cur;
+  try{const r=await api(kind==='C'?'cambackup':'displaybackup');if(cur.id===id)$('backupresult').textContent=r.message}
+  catch(e){notice(e.message)}
+};
+function choose(id){
+ if(cur?.kind==='C'&&cur.id!==id)api('off',{id:cur.id}).catch(()=>{});
+ selected=id;localStorage.setItem('m5.current',id);paint();$('catalog').querySelector('.chosen')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function paint(){
+ const st={kind:'K',name:fleet.stick.name,id:'stick',model:'K150',ip:fleet.state?.ip,phase:fleet.state?'WUI':'OFF'};
+ const intro={name:'AtomS3R-CAM',kind:'C',id:'intro',model:'C126-CAM',phase:'NEW'};
+ const all=[...fleet.nodes,st];if(!fleet.nodes.some(n=>n.kind==='C'))all.unshift(intro);
+ cur=all.find(n=>n.id===selected)||all[0];selected=cur.id;
+ const signature=JSON.stringify([selected,...all.map(d=>[d.id,d.name,d.phase])]);
+ if(lastList!==signature){
+  const scroll=$('catalog').scrollLeft;lastList=signature;$('catalog').replaceChildren();
+  for(const d of all){
+   const b=el('button','','cell'+(d.id===selected?' chosen':''));b.innerHTML=art(d.kind);const r=el('span'),txt=d.phase==='RUN'?'Online':d.phase==='PAIR'?'Setup':d.phase==='NEW'?'Set up':d.phase==='WUI'?'WUI paired':d.kind==='K'?'Launcher':'Offline';
+   const small=el('small',txt,['RUN','WUI'].includes(d.phase)?'green':['PAIR','NEW'].includes(d.phase)?'amber':'');small.prepend(el('i','','dot'));
+   r.append(el('strong',d.name),small);b.append(r);b.onclick=()=>choose(d.id);$('catalog').append(b);
+  }$('catalog').scrollLeft=scroll;
+ }
+ const n=cur,isNew=n.id==='intro',isStick=n.kind==='K',isNode=!isNew&&!isStick,run=n.phase==='RUN',pair=n.phase==='PAIR',camera=isNode&&n.kind==='C';
+ $('count').textContent=fleet.nodes.filter(n=>n.phase==='RUN').length+' ATOM online · '+fleet.nodes.length+' registered';
+ $('conn').textContent=fleet.listen==='OK'?'● Hub active':'Check port';$('conn').className=fleet.listen==='OK'?'green':'amber';
+ const showFactory=isNew||(camera&&!n.complete&&!run&&!pair);
+ show('factory',showFactory);if(!showFactory&&$('factoryImage').hasAttribute('src'))stopFactory();
+ show('start',isNew);show('stick',isStick);show('manage',!isNew);show('setup',isNode);show('stats',run);
+ show('viewer',camera&&!pair&&(run||n.complete));show('display',isNode&&n.kind==='D'&&run);
+ show('upgrade',isNode&&run);show('remove',isNode&&!run&&!pair);
+ if(lastId!==n.id){
+  if(lastId)show('notice',false);
+  clearImage();lastId=n.id;
+  $('hero').innerHTML='<div class="stack tight"><div class="mini active" id="model"></div><h1 id="deviceName"></h1><p id="sub"></p></div>'+art(n.kind);
+  $('backupresult').textContent='';const prefix=camera?'CAM':'DISPLAY';$('readtip').textContent='In ESP32_Flasher, use Read to create two files named '+prefix+'-A.bin and '+prefix+'-B.bin. Keep the stick backup separate.';
+  show('result',false);show('pairinfo',false);$('apkey').textContent='';$('pass').value='';$('ssid').value='';
+  $('setup').open=isNode&&!n.complete;
+  if(camera){
+    for(const k of ['width','fps','quality','rotation'])$(k).value=n[k];$('mirror').checked=n.mirror;
+    $('auto').checked=localStorage.getItem('auto.'+n.id)!=='no';play=$('auto').checked;
+  }else play=false;
+ }
+ if((run?'RUN':n.phase)!==$('setup').dataset.last){$('setup').dataset.last=n.phase;if(run)$('setup').open=false;if(pair)$('setup').open=true;if(!run&&lastRead)clearImage();}
+ $('model').textContent='M5Stack · '+n.model;$('deviceName').textContent=n.name;
+ $('sub').textContent=isNew?'Wi-Fi camera · GC0308':isStick?(n.ip?'WUI · '+n.ip:'M5Launcher · 8 MiB'):pair?'Setup network connected':run?(n.update?'Update running …':'Connected · '+(camera?'GC0308':'IPS-Display')):n.last||'Not yet connected to the Fold';
+ $('fw').textContent=n.version?'v'+n.version:isStick?'M5Launcher':'';
+ $('metadata').textContent=isNode?'ID '+n.id+(n.seen?' · Last seen '+new Date(n.seen).toLocaleTimeString('en-GB'):''):'K150 · ESP32-S3';
+ if(!isNode)return;
+ $('setupTitle').textContent=n.complete?'Wi-Fi and USB setup':pair?'Set up hotspot':'Initial setup';
+ $('warning').textContent='Only for '+n.model+'. The USB flash replaces the existing firmware and settings. Back up this ATOM\'s original separately first.'+(camera?' The USB webcam function of the factory firmware is lost.':'');
+ $('send').disabled=!pair||busy;$('usb').disabled=run||pair||busy;
+ $('pairState').textContent=pair?'Connected (encrypted). Now enter the hotspot details of your Fold.':run?'Already connected to the hotspot. To change this, turn the hotspot off and wait about 60 seconds.':n.last||'Waiting for the ATOM on the setup network …';
+ if(run){$('ip').textContent=n.ip;$('rssi').textContent=n.rssi+' dBm';$('up').textContent=Math.floor(n.up/3600)+'h '+Math.floor(n.up/60)%60+'m';}
+ if(camera){
+  $('play').textContent=play?'Stop live':'Start live';$('play').classList.toggle('primary',!play);$('big').disabled=!url;
+  $('noimg').textContent=n.err||(!play?'Live image paused':run?'Requesting image …':'Waiting for the hotspot …');
+  $('livebadge').textContent=url?(rate?'● LIVE · '+rate+' FPS':'● LIVE'):n.err?'Check':play?'Waiting':'Paused';
+  $('livebadge').classList.toggle('active',!!url);
+  const rotate=(n.rotation===90||n.rotation===270);
+  $('frame').style.transform='scaleX('+(n.mirror?-1:1)+') rotate('+n.rotation+'deg) scale('+(rotate ? .75 : 1)+')';
+ }
+}
+async function refresh(){
+ if(refreshing)return;refreshing=true;
+ try{fleet=await api('fleet');paint();if(fleet.listen!=='OK'&&fleet.listen!=='Starting')notice(fleet.listen)}
+ catch(e){$('conn').textContent='Hub offline';$('conn').className='amber';if(!fleet)notice(e.message+' Run m5hub open in Termux.')}
+ finally{refreshing=false}
+}
+async function getFrame(){
+ if(!streaming&&cur?.phase==='RUN'&&cur.kind==='C'&&play&&!document.hidden&&!cur.update){
+   streaming=true;const id=cur.id,turn=iteration;
+   try{const img=await api('frame',{id,seq});
+    if(turn===iteration&&id===selected&&play&&img&&!document.hidden&&cur.phase==='RUN'){
+      const old=url;url=URL.createObjectURL(img.blob);$('frame').src=url;if(old)URL.revokeObjectURL(old);seq=img.seq;lastRead=Date.now();
+      if(!rateAt)rateAt=lastRead;shot++;
+      if(lastRead-rateAt>=1300){rate=Math.round(1000*shot/(lastRead-rateAt));rateAt=lastRead;shot=0;}
+      show('frame',true);show('empty',false);$('big').disabled=false;
+      $('livebadge').textContent=rate?'● LIVE · '+rate+' FPS':'● LIVE';$('livebadge').classList.add('active');
+      if($('notice').textContent.startsWith('Wi-Fi saved'))show('notice',false);
+    }
+   }catch{await new Promise(r=>setTimeout(r,500))}finally{streaming=false}
+ }
+ if(lastRead&&Date.now()-lastRead>3600){clearImage();$('livebadge').textContent='Check connection';}
+ setTimeout(getFrame,play&&cur?.phase==='RUN'?30:300);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearImage();stopFactory()}else refresh()});
+$('help').onclick=()=>$('guide').hidden=!$('guide').hidden;
+$('camicon').innerHTML=art('C');
+$('play').onclick=()=>{play=!play;if(!play){clearImage();api('off',{id:selected}).catch(()=>{})}paint()};
+$('auto').onchange=()=>{localStorage.setItem('auto.'+selected,$('auto').checked?'yes':'no');if($('auto').checked){play=true;paint()}};
+$('big').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('view').requestFullscreen()}catch{notice('Fullscreen is not available in this browser.')}};
+$('prefs').onsubmit=async e=>{e.preventDefault();try{
+ let p={id:selected,mirror:$('mirror').checked};for(const k of ['width','fps','quality','rotation'])p[k]=+$(k).value;
+ await api('prefs',p);clearImage();await refresh();notice('Image profile saved.',true);
+}catch(e){notice(e.message)}};
+$('pair').onclick=async()=>{try{
+ const id=selected;const a=await api('pairing',{id});if(id!==selected)return;
+ $('ap').textContent=a.ap;$('apkey').textContent=a.pass;show('pairinfo',true);
+}catch(e){notice(e.message)}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('apkey').textContent);notice('Setup password copied.',true)}catch{notice('Please copy the password directly from the field.')}};
+$('netform').onsubmit=async e=>{e.preventDefault();if(busy)return;
+ const d={id:selected,ssid:$('ssid').value,pass:$('pass').value};$('pass').value='';busy=true;$('send').disabled=true;
+ try{const r=await api('network',d);notice(r.message,true);show('pairinfo',false);$('apkey').textContent='';}
+ catch(e){notice(e.message)}finally{busy=false;await refresh()}};
+function modal(a,title,detail,what,value,submit,model='C'){
+ op={a,id:selected};$('title').textContent=title;$('detail').textContent=detail;$('what').textContent=what;$('value').value=value;
+ show('which',a==='newnode');$('kind').value=model;$('error').textContent='';$('accept').textContent=submit;$('modal').showModal();
+}
+$('kind').onchange=()=>$('value').value=$('kind').value==='D'?'ATOM Display':'ATOM Camera';
+$('add').onclick=$('first').onclick=()=>modal('newnode','Add device','Choose the exact variant shown on the case. A dedicated key stays in Termux.','Device name','ATOM Camera','Create device');
+$('rename').onclick=()=>modal('rename','Rename device','The name is stored locally on the Fold.','Device name',cur.name,'Save');
+$('remove').onclick=()=>modal('delete','Remove device','The local key will be lost. Pairing again requires a USB flash. The device and the USB file are left unchanged.','Enter '+cur.id.slice(-6)+' to remove','','Remove key');
+$('usb').onclick=()=>modal('nodeusb','Create USB file','The file contains the private device key. After flashing, remove it from Download and do not share it. Creating it does not write anything to the ATOM.','Enter model '+cur.model,'','Create file');
+$('upgrade').onclick=async()=>{const n=cur;try{const p=await api('nodeplan',{id:n.id});if(n.id!==selected)return;
+ modal('nodeflash','Install firmware',n.name+' · '+n.ip+' · v'+n.version+' → v'+p.version+'. Writes the second app slot and restarts. Ensure a stable power supply. SHA-256 '+p.sha,'Enter model '+n.model,'','Start installation');op.session=p.session;
+ }catch(e){notice(e.message)}};
+$('close').onclick=()=>$('modal').close();
+$('modal').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+$('dialogForm').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;busy=true;$('accept').disabled=true;$('close').disabled=true;
+ const {a,id,session}=op;const value=$('value').value;
+ try{
+  $('error').textContent=a==='nodeflash'?'Update running. Do not disconnect power.':'';
+  const res=await api(a,{id,kind:$('kind').value,name:value,confirm:value,session});
+  $('modal').close();
+  if(a==='newnode'||a==='delete'){selected=res.id||'intro';localStorage.setItem('m5.current',selected);lastId='';}
+  if(a==='nodeusb'&&id===selected){
+    $('result').replaceChildren(el('strong','Saved to Download'),el('code',res.file),el('small','SHA-256 · '+res.sha,'mono muted'));show('result',true);
+  }
+  if(res.message)notice(res.message,true);
+  await refresh();
+  if(a==='newnode')$('setup').scrollIntoView({block:'start'});
+ }catch(e){$('error').textContent=e.message}
+ finally{busy=false;$('accept').disabled=false;$('close').disabled=false}
+};
+refresh();setInterval(refresh,1400);getFrame();
+</script></html>

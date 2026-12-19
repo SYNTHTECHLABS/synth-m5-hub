@@ -1,0 +1,12 @@
+firmware/
+node_modules/
+*.log
+*.part
+local.key
+auth.json
+stick-cred.json
+devices.json
+.env
+.env.*
+*.bin
+!nodes/*.image

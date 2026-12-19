@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custom firmware · SYNTH M5 Hub</title>
+<style>
+body{margin:0;background:#0b0f14;color:#dbe7f3;font:15px system-ui,sans-serif;padding:14px;max-width:720px;margin:auto}
+a{color:#7fb6ff}h1{font-size:20px;margin:8px 0 2px}.mut{color:#8aa0b5}.card{background:#121923;border:1px solid #223042;border-radius:10px;padding:13px;margin:12px 0}
+select,input,button{font-size:15px;border-radius:8px;border:1px solid #2c3d52;background:#0b0f14;color:#dbe7f3;padding:11px;box-sizing:border-box;margin:4px 0}
+select,input[type=text]{width:100%}button{background:#1d6fd6;border:0;color:#fff;padding:12px 16px}button:disabled{background:#2a3644;color:#7b8a99}button.danger{background:#b4562a}
+code{color:#9fd;word-break:break-all}.ok{color:#5fd38d}.err{color:#ff7a7a}.warn{color:#ffb86b}progress{width:100%}
+</style>
+<a href="/">← Hub</a> · <a href="/stick">Stick</a>
+<h1>Custom firmware over Wi-Fi</h1><div class="mut">Write any custom <code>.bin</code> app image to the stick or an ATOM. Nothing happens without your typed confirmation.</div>
+<div class="card"><b>1 · Target</b>
+<select id="target"></select><div id="targetInfo" class="mut"></div></div>
+<div class="card"><b>2 · File</b><div class="mut">Plain app image for ESP32-S3 (no bootloader/full-flash image). Fully checked: header, checksum, SHA-256.</div>
+<input type="file" id="file" accept=".bin,application/octet-stream"><div id="fileInfo" class="mut"></div></div>
+<div class="card"><b>3 · Check and install</b><div id="plan" class="mut">Choose a target and a file first.</div>
+<div id="confirmBox" hidden><div id="warn" class="warn"></div><input type="text" id="c1" autocomplete="off" autocapitalize="characters" spellcheck="false"><input type="text" id="c2" autocomplete="off" autocapitalize="characters" spellcheck="false" hidden>
+<button id="go" class="danger" disabled>Install now</button></div>
+<progress id="bar" max="100" hidden></progress><div id="msg" class="mut"></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const key=location.hash.slice(1)||sessionStorage.getItem('stick.key')||'';
+async function api(a,d={}){const r=await fetch('/api/'+a,{method:'POST',headers:{'Content-Type':'application/json','X-Hub-Key':key},body:JSON.stringify(d),cache:'no-store',redirect:'error'});const j=await r.json();if(!r.ok)throw Error(j.error||'Error');return j}
+const mb=n=>(n/1048576).toFixed(2)+' MiB';
+let fleet=null,up=null,plan=null,busy=false;
+const target=()=>{const v=$('target').value;return v==='stick'?{kind:'stick'}:{kind:'node',node:fleet.nodes.find(n=>n.id===v)}};
+async function load(soft){
+  fleet=await api('fleet');const sel=$('target'),old=sel.value;sel.innerHTML='';
+  const o=document.createElement('option');o.value='stick';o.textContent='StickS3 · M5Launcher (Wi-Fi)';sel.append(o);
+  for(const n of fleet.nodes){const e=document.createElement('option');e.value=n.id;e.textContent=n.name+' · '+n.model+(n.phase==='RUN'?' · online':' · not connected');sel.append(e)}
+  if(old&&[...sel.options].some(x=>x.value===old))sel.value=old;soft?infoText():info();
+}
+function infoText(){
+  const t=target();
+  if(t.kind==='stick')$('targetInfo').textContent=fleet.state?'Connected: '+fleet.state.ip+' · free region '+mb(fleet.state.largest):'Not connected. Connect on the Stick page first (or wait for auto-connect).';
+  else $('targetInfo').textContent=t.node.phase==='RUN'?'Online on Wi-Fi · '+t.node.ip+' · firmware '+t.node.version:'Not connected. The device must be connected to the hotspot and show as “online” in the Hub.';
+}
+function info(){infoText();up=null;plan=null;$('fileInfo').textContent='';$('plan').textContent='Choose a file.';$('confirmBox').hidden=true;$('file').value='';}
+$('target').onchange=info;
+$('file').onchange=async()=>{
+  const f=$('file').files[0];if(!f||busy)return;busy=true;plan=null;$('confirmBox').hidden=true;$('msg').textContent='';
+  try{
+    const t=target();$('fileInfo').textContent='Reading '+f.name+' …';
+    const buf=await f.arrayBuffer();
+    const r=await fetch('/upload/'+t.kind,{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Hub-Key':key,'X-Name':encodeURIComponent(f.name)},body:buf});
+    const j=await r.json();if(!r.ok)throw Error(j.error||'Check failed');
+    up=j;$('fileInfo').innerHTML='<span class=ok>File valid.</span> '+j.name+' · '+mb(j.size)+'<br>SHA-256 <code>'+j.sha+'</code>';
+    await prepare(t);
+  }catch(e){up=null;$('fileInfo').innerHTML='<span class=err>'+e.message+'</span>';$('plan').textContent=''}finally{busy=false}
+};
+async function prepare(t){
+  const go=$('go'),c1=$('c1'),c2=$('c2');c1.value='';c2.value='';go.disabled=true;
+  try{
+    if(t.kind==='stick'){
+      ok(fleet.state,'The stick is not connected.');
+      plan=await api('prepare',{custom:true});
+      $('plan').innerHTML='<b>'+plan.name+'</b> ('+mb(plan.size)+') will be installed as a new app on <b>'+plan.ip+'</b>. The Launcher is kept. The confirmation is valid for 90 seconds.';
+      $('warn').textContent='';c1.placeholder='Enter K150 to confirm';c1.dataset.need='K150';c2.hidden=true;c2.dataset.need='';
+    }else{
+      ok(t.node.phase==='RUN','The device is not online.');
+      plan=await api('nodeplan',{id:t.node.id,custom:true});plan.node=t.node;
+      $('plan').innerHTML='<b>'+up.name+'</b> ('+mb(plan.size)+') will be written to the inactive update region on <b>'+t.node.name+'</b> ('+t.node.ip+') and then started.';
+      $('warn').innerHTML='⚠ There is <b>no automatic rollback</b>. If your firmware does not include the SYNTH connection to the Hub, the device stays offline afterwards and must be rewritten over USB (download mode). Check your backup beforehand.';
+      c1.placeholder='Enter model: '+t.node.model;c1.dataset.need=t.node.model;c2.hidden=false;c2.placeholder='Also enter OWN';c2.dataset.need='OWN';
+    }
+    $('confirmBox').hidden=false;
+  }catch(e){$('plan').innerHTML='<span class=err>'+e.message+'</span>';$('confirmBox').hidden=true}
+}
+function ok(v,t){if(!v)throw Error(t)}
+function check(){const a=$('c1'),b=$('c2');$('go').disabled=!plan||busy||a.value!==a.dataset.need||(!b.hidden&&b.value!==b.dataset.need)}
+$('c1').oninput=check;$('c2').oninput=check;
+$('go').onclick=async()=>{
+  if(!plan||busy)return;busy=true;$('go').disabled=true;$('bar').hidden=false;$('bar').removeAttribute('value');$('msg').textContent='Transferring … Keep the device powered on and on Wi-Fi.';
+  const t=target(),p=plan;plan=null;
+  const poll=t.kind==='stick'?setInterval(async()=>{try{const s=await api('status');$('msg').textContent=s.stage.text;if(s.stage.percent)$('bar').value=s.stage.percent}catch{}},1000):0;
+  try{
+    const r=t.kind==='stick'?await api('flash',{id:p.id,code:p.code,confirm:'K150'}):await api('nodeflash',{id:t.node.id,confirm:t.node.model,session:p.session,custom:true,eigene:'OWN'});
+    $('msg').innerHTML='<span class=ok>'+r.message+'</span>';
+  }catch(e){$('msg').innerHTML='<span class=err>'+e.message+'</span>'}
+  finally{clearInterval(poll);$('bar').hidden=true;busy=false;up=null;$('confirmBox').hidden=true;$('file').value='';setTimeout(load,1500)}
+};
+load().catch(e=>{$('targetInfo').innerHTML='<span class=err>'+e.message+'</span>'});setInterval(()=>{if(!busy&&!plan)load(true).catch(()=>{})},4000);
+</script></html>

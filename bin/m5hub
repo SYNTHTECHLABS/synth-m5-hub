@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -eu
+umask 077
+root="${SYNTH_M5_STATE:-$HOME/.synth-stick}"
+mkdir -p "$root"
+repo="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+cd "$repo/src"
+client(){ node client.cjs "$@"; }
+alive(){ test -s "$root/local.key" && client ping >/dev/null 2>&1; }
+start(){
+  if alive;then return 0;fi
+  nohup node "$PWD/server.cjs" </dev/null >"$root/service.log" 2>&1 &
+  local pid=$!
+  for _ in {1..20};do
+    sleep .17
+    if alive;then return 0;fi
+    if ! kill -0 "$pid" 2>/dev/null;then break;fi
+  done
+  tail -n 4 "$root/service.log"
+  echo 'Start failed. Check port 37855.' >&2;return 1
+}
+cmd=${1:-open}
+case "$cmd" in
+ stop) if alive;then client stop;sleep .6;else echo 'Hub is already stopped.';fi;exit;;
+ guide) cat "$repo/README.md";exit;;
+ passwd) IFS= read -r -s -p 'New Hub password (min. 10 characters, hidden)  ' pw1;echo;IFS= read -r -s -p 'Repeat  ' pw2;echo
+   [ "$pw1" = "$pw2" ] || { echo 'Entries differ. Nothing changed.';exit 1; }
+   printf '%s' "$pw1" | node -e 'const a=require(process.argv[1]);let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{a.setPassword(s);console.log("Password set. All sessions signed out.")}catch(e){console.error(e.message);process.exit(1)}})' "$PWD/auth.cjs"
+   unset pw1 pw2;exit;;
+ help|--help|-h) echo 'm5hub open | passwd | devices | update ID | start | stop | cambackup | displaybackup | guide | status | list | check | usb | backup | connect IP | disconnect | flash ID';exit;;
+esac
+start
+case "$cmd" in
+ start) echo 'SYNTH M5 Hub is running locally. Open it with m5hub open.';;
+ open) url=$(client url)
+   if command -v termux-open-url >/dev/null && termux-open-url "$url";then echo 'Hub requested in the browser. If needed, run m5hub url.'
+   else echo 'Open this private link on the Fold and do not share it.'; echo "$url";fi;;
+ connect) ip=${2:-}
+   if [ -z "$ip" ];then read -r -p 'Stick IPv4  ' ip;fi
+   IFS= read -r -p 'WUI user [admin]  ' usr
+   IFS= read -r -s -p 'WUI password (hidden)  ' pw;echo
+   printf '%s' "$pw" | node client.cjs connect "$ip" "${usr:-admin}"
+   unset pw;;
+ update) client update "${2:?Specify an ID from m5hub devices.}";;
+ flash) client flash "${2:?Specify an app ID from m5hub list.}";;
+ devices|status|usb|list|check|backup|cambackup|displaybackup|url|disconnect) client "$cmd";;
+ *) echo 'Unknown command. Run m5hub help';exit 1;;
+esac

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101416"><link rel="icon" href="data:,">
+<title>SYNTH · Stick Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ebf1f1;background:#0d1012;font:15px/1.48 system-ui,sans-serif;--mint:#80ecc7;--edge:#30383c;--muted:#a3b2b7;--orange:#ffab65;color-scheme:dark}
+main{width:min(1050px,100%);margin:auto;padding:20px 19px 48px}header,.row,.top,nav,.tile,.buttons,.app{display:flex;align-items:center;gap:12px}
+header,.row,.top{justify-content:space-between}header{margin-bottom:20px}.brand{letter-spacing:1.6px;font-weight:850;font-size:17px}.brand em{color:var(--mint);font-style:normal}.brand small{font-weight:500;letter-spacing:.3px;margin-left:10px;font-size:14px}
+.small,.over,small,label,footer,p{color:var(--muted)}code,.over,.pill,.id,.tag{font:12px/1.4 ui-monospace,monospace}.over,.pill,.tag{letter-spacing:1px;text-transform:uppercase;font-size:11px;font-weight:700}
+.pill{display:flex;align-items:center;gap:7px;letter-spacing:.3px}.pill:before{content:'';width:8px;height:8px;border-radius:20px;background:#839096}.on,.mint{color:var(--mint)}.on:before{background:var(--mint);box-shadow:0 0 11px #77f0ce7d}
+.hero{background:radial-gradient(ellipse at 12% 0%,#263033 0%,#171e21 55%);border:1px solid #354046;border-radius:21px;padding:20px 23px}.tile{gap:20px}.hero svg{flex:none;width:64px;filter:drop-shadow(0 6px 6px #0004)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.9px;line-height:1.25;margin:3px 0 6px}h2{font-size:19px;letter-spacing:-.35px}h3{font-size:16px;line-height:1.35}p,.smal,label{font-size:13px}a{color:var(--mint)}.top{gap:22px}
+#progress{margin-top:16px;border-top:1px solid #3a4346;padding-top:12px}#msg{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#msg[data-level=err]{color:#ffada2}#msg[data-level=ok]{color:var(--mint)}
+progress{width:100%;height:8px;accent-color:var(--mint)}.layout{display:grid;grid-template-columns: minmax(0,1.08fr) minmax(296px,.92fr);gap:20px;margin-top:22px}.layout>*{min-width:0}section,article,dialog{background:#161b1e;border:1px solid var(--edge);border-radius:18px;padding:18px}article+article{margin-top:15px}section{align-self:start;padding:0;overflow:hidden}section .row{padding:18px}#list{border-top:1px solid var(--edge)}
+.app{align-items:flex-start;gap:13px;padding:17px}.app+.app{border-top:1px solid var(--edge)}.app .info{flex:1;min-width:0}.app p{margin:5px 0 7px}.app .id{color:#93a6af;font-size:11px}.badge{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:#213931;color:var(--mint);font:700 13px ui-monospace,monospace}.app:nth-child(2) .badge{color:#ffb779;background:#3d2c20}.app:nth-child(3) .badge{color:#93cbff;background:#1f303f}.app:nth-child(n+4) .badge{color:#c4b8ff;background:#2e2942}
+button,input{font:inherit;font-size:14px;color:inherit;border:1px solid #3c494f;border-radius:11px;background:#222b2f;min-height:44px;padding:10px 13px}button{cursor:pointer;font-weight:650}button:hover{filter:brightness(1.13)}button:focus-visible,input:focus-visible{outline:2px solid #8cebcf;outline-offset:3px}button:disabled{opacity:.5;cursor:default}button.main{background:var(--mint);color:#11251f;border-color:transparent}.app button{font-size:13px;min-height:41px;padding:9px 13px}
+input{display:block;width:100%;margin-top:5px;background:#0f1518;min-width:0;font-size:16px}label{display:block;margin:11px 0}.twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}.twin label{margin:0}.small{font-size:12px}.tag{font-size:10px;color:var(--orange)}.buttons{flex-wrap:wrap;margin-top:12px}form button{width:100%;margin:14px 0 10px}
+article p{margin:9px 0}article p:last-child{margin-bottom:0}article details{padding-top:12px}summary{cursor:pointer;color:#c5d0d5;font-size:13px}article button{font-size:13px}.stats{margin:11px 0}.stats b{font-size:21px;display:block;font-weight:600}dialog{color:inherit;width:min(440px,93%);box-shadow:0 20px 100px #0008}dialog::backdrop{background:#080b0cd9;backdrop-filter:blur(4px)}
+dialog p{margin:12px 0}dialog h2{margin-top:6px}code{overflow-wrap:anywhere;color:#b5c8cf}footer{margin-top:23px;font:12px ui-monospace,monospace}.busy{cursor:progress}#disconnect{margin-top:9px}#installed{overflow-wrap:anywhere}#notice{color:#ffb68f}#local{color:#90a4ae}[hidden]{display:none!important}
+@media(max-width:740px){main{padding:16px 13px 36px}.layout{grid-template-columns:1fr;gap:16px;margin-top:16px}.hero{padding:17px}.tile{gap:14px}.hero svg{width:52px}.top .over:last-child{display:none}.app{padding:15px 13px;gap:10px}.app h3{font-size:15px}.app .badge{width:34px;height:36px;font-size:12px}.app button{padding:9px 10px}.brand small{font-size:13px}.pill{font-size:10px}aside{grid-row:1}article{padding:15px}#setup.done{display:none}header{margin-bottom:14px}}
+</style>
+<main><a href="/" style="display:inline-block;margin-bottom:16px;text-decoration:none;color:#82ebcd">← My devices</a>
+<header><div class="brand">SYNTH<em>.</em><small>Stick Hub</small></div><div class="pill" id="pill">Offline</div></header>
+<div class="hero">
+<div class="top">
+<div class="tile">
+<svg viewBox="0 0 68 111" role="img" aria-label="StickS3">
+<rect x="3" y="1" width="57" height="107" rx="11" fill="#9d471a"/><rect x="1" y="1" width="56" height="104" rx="10" fill="#ff8b38"/><rect x="4" y="4" width="50" height="69" rx="7" fill="#0b1012"/><rect x="9" y="10" width="40" height="54" rx="3" fill="#142622"/>
+<path d="M12 38h8l4-13 6 22 5-15 3 6h8" stroke="#7cf2c8" stroke-width="2.1" stroke-linejoin="round" fill="none"/><circle cx="29" cy="88" r="10.5" fill="#d46820"/><circle cx="29" cy="87" r="8.5" fill="#f9862d"/><path d="M23 90v-6l3 3 3-3v6m6-6h-4v3h4v3h-4" stroke="#242222" stroke-width="1.5" fill="none"/><rect x="60" y="20" width="3" height="16" rx="1" fill="#e1e4e6"/>
+</svg>
+<div><div class="over">M5Stack · K150</div><h1>StickS3</h1><p id="subtitle">ESP32-S3 · 8 MiB Flash</p></div></div>
+<div class="over" id="local">127.0.0.1 · Termux</div></div>
+<div id="progress"><div id="msg" role="status">Checking local files …</div><progress id="bar" max="100" hidden></progress></div>
+</div>
+<div class="layout">
+<section><div class="row"><h2>App library</h2><span id="counter" class="id mint">…</span></div><div id="list"></div></section>
+<aside>
+<article id="setup"><details><summary>Backup and initial USB setup</summary>
+<div class="row"><h2>For a new stick only</h2><span class="tag">USB · one-time</span></div>
+<p>Save M5-A.bin and M5-B.bin (4 MiB each) to Downloads. Flash only after the check succeeds. The backup stays in Termux.</p>
+<div class="buttons"><button id="backup">Check backup</button><button id="usb">Copy Launcher</button></div>
+<details><summary>USB installation on the Fold</summary><p>Part A starts at <code>0x0</code>, part B at <code>0x400000</code>. Both are <code>0x400000</code> bytes long. Also keep a private copy of the originals.</p><p>After a successful backup, copy the M5Launcher image to Downloads. In ESP32_Flasher for ESP32-S3, choose only Launcher-m5stack-sticks3.bin at offset <code>0x0</code>. This replaces the existing firmware. Connect a data cable. Hold Power until the green LED blinks. Release, and flash only once the connection is stable. Abort if an error occurs.</p><p>After the restart, turn on <b>CFG → Boot to Launcher</b> in the Launcher. The app files in this library go into WUI only.</p></details>
+</details></article>
+<article>
+<div class="row"><h2 id="connTitle">Connect the stick</h2><span class="tag" id="wifiTag">Wi-Fi</span></div>
+<p id="offline" style="color:#ff8e8e;font-weight:600;margin:0 0 8px">Not connected</p>
+<form id="link" autocomplete="off">
+<p>On the stick, open <b>WUI → my Network</b> and select the Fold's 2.4 GHz hotspot. The IP and credentials are shown on the stick.</p>
+<label>Stick IP<input id="ip" placeholder="192.168.…" autocomplete="off" inputmode="url" spellcheck="false" autocapitalize="off" required></label>
+<div class="twin"><label>WUI user<input id="user" value="admin" required autocapitalize="off" maxlength="64"></label><label>WUI password<input type="password" id="pass" autocomplete="off" maxlength="128" required></label></div>
+<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="remember" checked style="width:auto"> Remember credentials for auto-connect</label>
+<button class="main">Connect</button> <button type="button" id="find" style="margin-top:8px">Find stick</button>
+<p class="small">Use only on your own trusted network. M5Launcher uses HTTP. Choose your own WUI password.</p>
+</form>
+<div id="connected" hidden>
+<div class="stats"><small>Largest free app region</small><b class="mint" id="largest"></b></div>
+<p id="installed"></p><p class="small">Last checked when connecting. Keep WUI open. The session ends after 15 minutes.</p>
+<button id="disconnect">Disconnect locally</button> <button id="forget">Delete saved credentials</button>
+</div>
+</article>
+</aside>
+</div>
+<footer>M5 HUB 2.0 · LOCAL ON THE FOLD · M5LAUNCHER 3.1.0</footer>
+</main>
+<dialog id="dialog">
+<div class="row"><span id="group" class="over mint"></span><button id="close" aria-label="Close">×</button></div>
+<h2 id="title"></h2><p id="detail"></p><p><a id="source" target="_blank" rel="noopener noreferrer">Open original release ↗</a></p>
+<details><summary>App SHA-256</summary><code id="digest"></code></details>
+<p id="notice"></p>
+<div id="consent" hidden><label>Enter K150 to confirm<input id="confirm" autocomplete="off" autocapitalize="characters" maxlength="4"></label>
+<button class="main" disabled id="flash">Install now</button></div>
+<button id="focus" hidden>Go to connection</button>
+</dialog>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const keyName='stick.key',key=location.hash.slice(1)||sessionStorage.getItem(keyName)||'';
+if(key){sessionStorage.setItem(keyName,key);history.replaceState(null,'','/stick')}
+let online=false,busy=false,plan=null,state=null,fetching=false,recent='',since=0,autoBusy=false,savedCred=false,lastKeep=0,autoReason='';
+function message(text,level='idle'){$('msg').textContent=text;$('msg').dataset.level=level}
+function error(e){since=Date.now();recent=e.message;message(recent,'err');window.scrollTo(0,0)}
+async function api(a,d={}){
+ const r=await fetch('/api/'+a,{method:'POST',headers:{'Content-Type':'application/json','X-Hub-Key':key},body:JSON.stringify(d),cache:'no-store',redirect:'error'});
+ const data=await r.json();if(!r.ok)throw Error(data.error||'Hub not reachable');return data
+}
+function mb(n){return (n/1048576).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+' MiB'}
+function paint(x){
+ state=x.state;online=!!state;busy=x.active;
+ $('pill').textContent=online?'WUI connected':(autoBusy?'Connecting …':'Not connected');$('pill').classList.toggle('on',online);
+ $('subtitle').textContent=online?state.ip+' · '+state.version:'ESP32-S3 · 8 MiB Flash';
+ $('offline').textContent=online?'':'Not connected'+(autoReason?' · '+autoReason:'');$('offline').hidden=online;
+ $('link').hidden=online;$('connected').hidden=!online;
+ $('connTitle').textContent=online?'Storage on the stick':'Connect the stick';
+ $('setup').classList.toggle('done',online);
+ if(online){$('largest').textContent=mb(state.largest);$('installed').textContent=state.apps.length?'Installed · '+state.apps.join(', '):'No app installed yet.'}
+ if(Date.now()-since>5000||x.active)message(x.stage.text,x.stage.level);
+ $('bar').hidden=!x.active;
+ if(x.stage.percent)$('bar').value=x.stage.percent;else $('bar').removeAttribute('value');
+ for(const el of document.querySelectorAll('main button'))el.disabled=busy||el.dataset.invalid==='yes';
+ for(const el of document.querySelectorAll('.app button'))el.textContent=online?'Check':'Details';
+}
+async function refresh(){if(fetching)return;fetching=true;try{paint(await api('status'))}catch(e){message(e.message,'err');$('pill').textContent='Offline';$('pill').classList.remove('on')}finally{fetching=false}}
+async function invoke(a,d={}){
+ if(busy)return;busy=true;since=0;
+ try{const r=await api(a,d);if(r.message)message(r.message,'ok')}
+ catch(e){error(e)}finally{busy=false;await refresh()}
+}
+for(const id of ['backup','usb','disconnect'])$(id).onclick=()=>invoke(id);
+$('forget').onclick=async()=>{await invoke('forgetcred');savedCred=false;await invoke('disconnect')};
+async function auto(){
+ if(autoBusy||busy)return;
+ try{
+  if(!savedCred){const c=await api('credinfo');savedCred=c.saved;if(c.ip&&!$('ip').value)$('ip').value=c.ip}
+  // The default login admin/launcher is used server-side
+  if(online&&Date.now()-lastKeep<60000)return;
+  autoBusy=true;if(!online){$('pill').textContent='Connecting …';$('offline').textContent='Connecting …'}
+  const r=await api('autoconnect');lastKeep=Date.now();
+  autoReason=r.connected?'':(r.reason||'no response from the stick');
+ }catch(e){autoReason=e.message}
+ finally{autoBusy=false;await refresh()}
+}
+$('link').onsubmit=async e=>{
+ e.preventDefault();const p=$('pass').value;$('pass').value='';
+ await invoke('connect',{ip:$('ip').value.trim(),user:$('user').value,pass:p,remember:$('remember').checked});savedCred=$('remember').checked;
+ if(online)window.scrollTo(0,0)
+};
+$('find').onclick=async()=>{try{message('Searching the network …','ok');const r=await api('findstick');if(r.found){$('ip').value=r.ip;message('Stick found: '+r.ip,'ok');lastKeep=0;auto()}else message(r.message||'Not found','err')}catch(e){message(e.message,'err')}};
+$('close').onclick=()=>$('dialog').close();
+$('focus').onclick=()=>{$('dialog').close();$('ip').focus()};
+$('confirm').oninput=()=>{$('flash').disabled=$('confirm').value!=='K150'||!plan};
+$('flash').onclick=async()=>{
+ if(!plan||$('confirm').value!=='K150')return;
+ const a=plan;plan=null;$('dialog').close();window.scrollTo(0,0);
+ await invoke('flash',{id:a.id,code:a.code,confirm:'K150'})
+};
+async function details(i){
+ plan=null;$('confirm').value='';$('flash').disabled=true;$('consent').hidden=true;$('focus').hidden=online;
+ $('title').textContent=i.name;$('detail').textContent=i.detail;$('digest').textContent=i.sha;
+ $('source').href=i.source;$('group').textContent=i.group+' · '+i.version;
+ $('notice').textContent=online?'Checking package …':'To install, connect WUI first.';
+ $('dialog').showModal();
+ if(!online)return;
+ try{
+  const a=await api('prepare',{id:i.id});
+  if(!$('dialog').open||$('title').textContent!==a.name)return;
+  plan=a;$('notice').textContent='Check your device on its display. On '+a.ip+', '+mb(a.size)+' will be installed as a new app. M5Launcher selects it as the boot target. Back up first. The confirmation is valid for 90 seconds.';
+  $('consent').hidden=false;
+ }catch(e){$('notice').textContent=e.message}
+}
+function item(tag,text,cls){const t=document.createElement(tag);t.textContent=text;t.className=cls||'';return t}
+async function init(){
+ try{
+  const f=await api('fleet');$('ip').value=f.stick.ip||'';
+  const {items}=await api('catalog');
+  $('counter').textContent=items.filter(x=>x.valid).length+'/'+items.length+' BIN files valid';
+  for(const i of items){
+   if(i.usb){$('usb').dataset.invalid=i.valid?'no':'yes';continue}
+   const el=item('div','','app'),desc=item('div','','info');
+   el.append(item('span',({fud:'RF',ircito:'IR',airmouse:'BT',aiusage:'AI',taskhub:'TH'})[i.id],'badge'),desc);
+   desc.append(item('h3',i.name),item('p',i.desc),item('div',i.valid?i.version+' · '+mb(i.size)+' · '+i.id:'File error','id'));
+   const btn=item('button','Details');btn.dataset.invalid=i.valid?'no':'yes';btn.onclick=()=>details(i);
+   el.append(btn);$('list').append(el);
+  }
+  await refresh();auto();setInterval(refresh,1250);setInterval(auto,10000);
+ }catch(e){error(e)}
+}
+init();
+</script></html>
